@@ -1,0 +1,54 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Data.SqlClient;
+
+namespace DashBoarV2.USER
+{
+    public partial class Customer : UserControl
+    {
+        public Customer()
+        {
+            InitializeComponent();
+        }
+
+        private string connectionString = "Server=LAPTOP-LI3OEUOJ;Database=QuanLiNhaThuoc;Integrated Security=True;";
+
+        private void LoadKhachHangData()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT * FROM KhachHang";
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    dgvKhachHang.DataSource = dt;
+                    dgvKhachHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi kết nối dữ liệu: " + ex.Message);
+                }
+            }
+        }
+
+        private void Customer_Load(object sender, EventArgs e)
+        {
+            LoadKhachHangData();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+    }
+}

@@ -1,0 +1,105 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DashBoarV2.USER
+{
+    public partial class AddUser : UserControl
+    {
+        public AddUser()
+        {
+            InitializeComponent();
+        }
+
+        private void txtSoDienThoai_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtUserName_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void dtpNgaySinh_ValueChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtMatKhauHienTaiProfile_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtHoTen_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtVaiTroNguoiDung_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void AddUser_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label10_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void btnHuyProfile_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+    }
+}

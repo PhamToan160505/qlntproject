@@ -1,0 +1,87 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+using System.Data.SqlClient;
+
+namespace DashBoarV2.USER
+{
+    public partial class Customer : UserControl
+    {
+        public Customer()
+        {
+            InitializeComponent();
+            btnThem.Click += btnThem_Click;
+        }
+
+        private string connectionString = "Server=LAPTOP-LI3OEUOJ;Database=QuanLiNhaThuoc;Integrated Security=True;";
+
+        private void LoadKhachHangData()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT * FROM KhachHang";
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    dgvKhachHang.DataSource = dt;
+                    dgvKhachHang.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi kết nối dữ liệu: " + ex.Message);
+                }
+            }
+        }
+
+        private void Customer_Load(object sender, EventArgs e)
+        {
+            LoadKhachHangData();
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            string maKH = txtMaKH.Text.Trim();
+            string tenKH = txtTenKH.Text.Trim();
+            string diaChi = txtDiaChi.Text.Trim();
+            string sdt = txtSdtKH.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string ngaySinh = dateNgaySinhKH.Text.Trim();
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string insertQuery = @"INSERT INTO KhachHang (MaKhachHang, HoTenKH, NgaySinh, DiaChi, SDT, Email) VALUES (@MaKhachHang, @HoTenKH, @NgaySinh, @DiaChi, @SDT, @Email)";
+                    SqlCommand cmd = new SqlCommand(insertQuery, conn);
+                    cmd.Parameters.AddWithValue("@MaKhachHang", maKH);
+                    cmd.Parameters.AddWithValue("@HoTenKH", tenKH);
+                    cmd.Parameters.AddWithValue("@NgaySinh", ngaySinh);
+                    cmd.Parameters.AddWithValue("@DiaChi", diaChi);
+                    cmd.Parameters.AddWithValue("@SDT", sdt);
+                    cmd.Parameters.AddWithValue("@Email", email);
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Đã thêm thành công");
+                    LoadKhachHangData();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi thêm khách hàng: " + ex.Message);
+                }
+            }
+        }
+    }
+}

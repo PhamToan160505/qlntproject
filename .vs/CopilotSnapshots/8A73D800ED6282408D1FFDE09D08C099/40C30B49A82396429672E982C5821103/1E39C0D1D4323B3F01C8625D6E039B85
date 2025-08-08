@@ -1,0 +1,208 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DashBoarV2.USER
+{
+    public partial class AddUser : UserControl
+    {
+        public AddUser()
+        {
+            InitializeComponent();
+            dgvUser.SelectionChanged += dgvUser_SelectionChanged;
+            btnXoa.Enabled = false;
+            btnXoa.Click += btnXoa_Click;
+            btnThem.Click += btnThem_Click;
+        }
+
+        private string connectionString = "Server=LAPTOP-LI3OEUOJ;Database=QuanLiNhaThuoc;Integrated Security=True;";
+
+        private void LoadUserData()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT * FROM NguoiDung";
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    dgvUser.DataSource = dt;
+                    dgvUser.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi kết nối dữ liệu: " + ex.Message);
+                }
+            }
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            LoadUserData();
+        }
+
+        private void txtSoDienThoai_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtUserName_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void dtpNgaySinh_ValueChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtMatKhauHienTaiProfile_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtHoTen_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtVaiTroNguoiDung_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void AddUser_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label10_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void btnHuyProfile_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvUser_SelectionChanged(object sender, EventArgs e)
+        {
+            btnXoa.Enabled = dgvUser.SelectedRows.Count == 1;
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (dgvUser.SelectedRows.Count == 1)
+            {
+                var result = MessageBox.Show("Bạn có chắc muốn xóa không?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (result == DialogResult.Yes)
+                {
+                    // Xóa dòng khỏi DataGridView (không xóa trong database)
+                    dgvUser.Rows.RemoveAt(dgvUser.SelectedRows[0].Index);
+                }
+            }
+        }
+
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            // Lấy dữ liệu từ các control
+            string userName = txtUserName.Text.Trim();
+            string hoTen = txtHoTen.Text.Trim();
+            string vaiTro = txtMaNguoiDung.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string soDienThoai = txtSoDienThoai.Text.Trim();
+            string matKhau = txtMatKhauHienTaiProfile.Text.Trim();
+            string ngaySinh = string.Empty;
+            try
+            {
+                ngaySinh = dateUser.DateTime.ToString("yyyy-MM-dd");
+            }
+            catch { }
+
+            // Thêm vào DataTable nếu DataSource là DataTable
+            if (dgvUser.DataSource is DataTable dt)
+            {
+                DataRow row = dt.NewRow();
+                if (dt.Columns.Contains("UserName")) row["UserName"] = userName;
+                if (dt.Columns.Contains("HoTen")) row["HoTen"] = hoTen;
+                if (dt.Columns.Contains("VaiTro")) row["VaiTro"] = vaiTro;
+                if (dt.Columns.Contains("Email")) row["Email"] = email;
+                if (dt.Columns.Contains("SoDienThoai")) row["SoDienThoai"] = soDienThoai;
+                if (dt.Columns.Contains("MatKhau")) row["MatKhau"] = matKhau;
+                if (dt.Columns.Contains("NgaySinh")) row["NgaySinh"] = ngaySinh;
+                dt.Rows.Add(row);
+            }
+            else
+            {
+                // Nếu không có DataSource, tạo cột động và thêm dòng như cũ
+                if (dgvUser.Columns.Count == 0)
+                {
+                    dgvUser.Columns.Add("UserName", "UserName");
+                    dgvUser.Columns.Add("HoTen", "Họ và Tên");
+                    dgvUser.Columns.Add("VaiTro", "Vai Trò");
+                    dgvUser.Columns.Add("Email", "Email");
+                    dgvUser.Columns.Add("SoDienThoai", "Số Điện Thoại");
+                    dgvUser.Columns.Add("MatKhau", "Mật Khẩu");
+                    dgvUser.Columns.Add("NgaySinh", "Ngày Sinh");
+                }
+                dgvUser.Rows.Add(userName, hoTen, vaiTro, email, soDienThoai, matKhau, ngaySinh);
+            }
+        }
+    }
+}

@@ -1,0 +1,177 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DashBoarV2.USER
+{
+    public partial class AddUser : UserControl
+    {
+        public AddUser()
+        {
+            InitializeComponent();
+            dgvUser.SelectionChanged += dgvUser_SelectionChanged;
+            btnXoa.Enabled = false;
+            btnXoa.Click += btnXoa_Click;
+        }
+
+        private string connectionString = "Server=LAPTOP-LI3OEUOJ;Database=QuanLiNhaThuoc;Integrated Security=True;";
+
+        private void LoadUserData()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT * FROM NguoiDung";
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    dgvUser.DataSource = dt;
+                    dgvUser.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi kết nối dữ liệu: " + ex.Message);
+                }
+            }
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            LoadUserData();
+        }
+
+        private void txtSoDienThoai_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtUserName_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void dtpNgaySinh_ValueChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtMatKhauHienTaiProfile_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtHoTen_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtVaiTroNguoiDung_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void AddUser_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label10_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void btnHuyProfile_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvUser_SelectionChanged(object sender, EventArgs e)
+        {
+            btnXoa.Enabled = dgvUser.SelectedRows.Count == 1;
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (dgvUser.SelectedRows.Count == 1)
+            {
+                var result = MessageBox.Show("Bạn có chắc muốn xóa không?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (result == DialogResult.Yes)
+                {
+                    var row = dgvUser.SelectedRows[0];
+                    var id = row.Cells[0].Value; // Giả sử cột đầu tiên là khóa chính
+                    using (SqlConnection conn = new SqlConnection(connectionString))
+                    {
+                        try
+                        {
+                            conn.Open();
+                            string query = "DELETE FROM NguoiDung WHERE MaNguoiDung = @id";
+                            SqlCommand cmd = new SqlCommand(query, conn);
+                            cmd.Parameters.AddWithValue("@id", id);
+                            cmd.ExecuteNonQuery();
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Lỗi khi xóa: " + ex.Message);
+                        }
+                    }
+                    LoadUserData();
+                }
+            }
+        }
+    }
+}

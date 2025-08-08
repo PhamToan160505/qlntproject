@@ -1,0 +1,336 @@
+﻿namespace DashBoarV2.USER
+{
+    partial class AddUser
+    {
+        /// <summary> 
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary> 
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Component Designer generated code
+
+        /// <summary> 
+        /// Required method for Designer support - do not modify 
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            label2 = new System.Windows.Forms.Label();
+            pictureBox1 = new System.Windows.Forms.PictureBox();
+            groupBox1 = new System.Windows.Forms.GroupBox();
+            txtUserName = new System.Windows.Forms.TextBox();
+            label11 = new System.Windows.Forms.Label();
+            dtpNgaySinh = new System.Windows.Forms.DateTimePicker();
+            txtMatKhauHienTaiProfile = new System.Windows.Forms.TextBox();
+            label10 = new System.Windows.Forms.Label();
+            label9 = new System.Windows.Forms.Label();
+            txtSoDienThoai = new System.Windows.Forms.TextBox();
+            txtEmail = new System.Windows.Forms.TextBox();
+            txtHoTen = new System.Windows.Forms.TextBox();
+            txtVaiTroNguoiDung = new System.Windows.Forms.TextBox();
+            btnHuyProfile = new System.Windows.Forms.Button();
+            btnCapNhatProfile = new System.Windows.Forms.Button();
+            label5 = new System.Windows.Forms.Label();
+            label4 = new System.Windows.Forms.Label();
+            label3 = new System.Windows.Forms.Label();
+            label1 = new System.Windows.Forms.Label();
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).BeginInit();
+            groupBox1.SuspendLayout();
+            SuspendLayout();
+            // 
+            // label2
+            // 
+            label2.AutoSize = true;
+            label2.Font = new System.Drawing.Font("Segoe UI", 19.8000011F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            label2.Location = new System.Drawing.Point(161, 49);
+            label2.Name = "label2";
+            label2.Size = new System.Drawing.Size(176, 46);
+            label2.TabIndex = 2;
+            label2.Text = "Tài Khoản";
+            // 
+            // pictureBox1
+            // 
+            pictureBox1.Location = new System.Drawing.Point(51, 23);
+            pictureBox1.Name = "pictureBox1";
+            pictureBox1.Size = new System.Drawing.Size(104, 98);
+            pictureBox1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.StretchImage;
+            pictureBox1.TabIndex = 3;
+            pictureBox1.TabStop = false;
+            // 
+            // groupBox1
+            // 
+            groupBox1.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            groupBox1.Controls.Add(txtUserName);
+            groupBox1.Controls.Add(label11);
+            groupBox1.Controls.Add(dtpNgaySinh);
+            groupBox1.Controls.Add(txtMatKhauHienTaiProfile);
+            groupBox1.Controls.Add(label10);
+            groupBox1.Controls.Add(label9);
+            groupBox1.Controls.Add(txtSoDienThoai);
+            groupBox1.Controls.Add(txtEmail);
+            groupBox1.Controls.Add(txtHoTen);
+            groupBox1.Controls.Add(txtVaiTroNguoiDung);
+            groupBox1.Controls.Add(btnHuyProfile);
+            groupBox1.Controls.Add(btnCapNhatProfile);
+            groupBox1.Controls.Add(label5);
+            groupBox1.Controls.Add(label4);
+            groupBox1.Controls.Add(label3);
+            groupBox1.Controls.Add(label1);
+            groupBox1.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            groupBox1.Location = new System.Drawing.Point(70, 180);
+            groupBox1.Name = "groupBox1";
+            groupBox1.Size = new System.Drawing.Size(546, 535);
+            groupBox1.TabIndex = 4;
+            groupBox1.TabStop = false;
+            groupBox1.Text = "Hồ Sơ Cá Nhân";
+            groupBox1.Enter += groupBox1_Enter;
+            // 
+            // txtUserName
+            // 
+            txtUserName.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            txtUserName.Location = new System.Drawing.Point(221, 159);
+            txtUserName.Name = "txtUserName";
+            txtUserName.Size = new System.Drawing.Size(199, 30);
+            txtUserName.TabIndex = 18;
+            txtUserName.TextChanged += txtUserName_TextChanged;
+            // 
+            // label11
+            // 
+            label11.AutoSize = true;
+            label11.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            label11.Location = new System.Drawing.Point(27, 134);
+            label11.Name = "label11";
+            label11.Size = new System.Drawing.Size(92, 23);
+            label11.TabIndex = 17;
+            label11.Text = "UserName";
+            // 
+            // dtpNgaySinh
+            // 
+            dtpNgaySinh.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, 0);
+            dtpNgaySinh.Location = new System.Drawing.Point(221, 222);
+            dtpNgaySinh.Name = "dtpNgaySinh";
+            dtpNgaySinh.Size = new System.Drawing.Size(292, 30);
+            dtpNgaySinh.TabIndex = 16;
+            dtpNgaySinh.ValueChanged += dtpNgaySinh_ValueChanged;
+            // 
+            // txtMatKhauHienTaiProfile
+            // 
+            txtMatKhauHienTaiProfile.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            txtMatKhauHienTaiProfile.Location = new System.Drawing.Point(221, 326);
+            txtMatKhauHienTaiProfile.Name = "txtMatKhauHienTaiProfile";
+            txtMatKhauHienTaiProfile.Size = new System.Drawing.Size(199, 30);
+            txtMatKhauHienTaiProfile.TabIndex = 13;
+            txtMatKhauHienTaiProfile.TextChanged += txtMatKhauHienTaiProfile_TextChanged;
+            // 
+            // label10
+            // 
+            label10.AutoSize = true;
+            label10.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            label10.Location = new System.Drawing.Point(31, 382);
+            label10.Name = "label10";
+            label10.Size = new System.Drawing.Size(87, 23);
+            label10.TabIndex = 12;
+            label10.Text = "Mật Khẩu";
+            // 
+            // label9
+            // 
+            label9.AutoSize = true;
+            label9.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            label9.Location = new System.Drawing.Point(31, 229);
+            label9.Name = "label9";
+            label9.Size = new System.Drawing.Size(92, 23);
+            label9.TabIndex = 10;
+            label9.Text = "Ngày Sinh";
+            // 
+            // txtSoDienThoai
+            // 
+            txtSoDienThoai.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            txtSoDienThoai.Location = new System.Drawing.Point(221, 382);
+            txtSoDienThoai.Name = "txtSoDienThoai";
+            txtSoDienThoai.Size = new System.Drawing.Size(199, 30);
+            txtSoDienThoai.TabIndex = 9;
+            txtSoDienThoai.TextChanged += txtSoDienThoai_TextChanged;
+            // 
+            // txtEmail
+            // 
+            txtEmail.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            txtEmail.Location = new System.Drawing.Point(221, 270);
+            txtEmail.Name = "txtEmail";
+            txtEmail.Size = new System.Drawing.Size(199, 30);
+            txtEmail.TabIndex = 8;
+            txtEmail.TextChanged += txtEmail_TextChanged;
+            // 
+            // txtHoTen
+            // 
+            txtHoTen.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            txtHoTen.Location = new System.Drawing.Point(221, 102);
+            txtHoTen.Name = "txtHoTen";
+            txtHoTen.Size = new System.Drawing.Size(199, 30);
+            txtHoTen.TabIndex = 7;
+            txtHoTen.TextChanged += txtHoTen_TextChanged;
+            // 
+            // txtVaiTroNguoiDung
+            // 
+            txtVaiTroNguoiDung.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            txtVaiTroNguoiDung.Location = new System.Drawing.Point(221, 49);
+            txtVaiTroNguoiDung.Name = "txtVaiTroNguoiDung";
+            txtVaiTroNguoiDung.Size = new System.Drawing.Size(199, 30);
+            txtVaiTroNguoiDung.TabIndex = 6;
+            txtVaiTroNguoiDung.TextChanged += txtVaiTroNguoiDung_TextChanged;
+            // 
+            // btnHuyProfile
+            // 
+            btnHuyProfile.Location = new System.Drawing.Point(326, 469);
+            btnHuyProfile.Name = "btnHuyProfile";
+            btnHuyProfile.Size = new System.Drawing.Size(94, 39);
+            btnHuyProfile.TabIndex = 5;
+            btnHuyProfile.Text = "Hủy";
+            btnHuyProfile.UseVisualStyleBackColor = true;
+            // 
+            // btnCapNhatProfile
+            // 
+            btnCapNhatProfile.Location = new System.Drawing.Point(91, 469);
+            btnCapNhatProfile.Name = "btnCapNhatProfile";
+            btnCapNhatProfile.Size = new System.Drawing.Size(112, 39);
+            btnCapNhatProfile.TabIndex = 4;
+            btnCapNhatProfile.Text = "Cập Nhật";
+            btnCapNhatProfile.UseVisualStyleBackColor = true;
+            // 
+            // label5
+            // 
+            label5.AutoSize = true;
+            label5.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            label5.Location = new System.Drawing.Point(31, 277);
+            label5.Name = "label5";
+            label5.Size = new System.Drawing.Size(121, 23);
+            label5.TabIndex = 3;
+            label5.Text = "Số Điện Thoại";
+            // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            label4.Location = new System.Drawing.Point(31, 329);
+            label4.Name = "label4";
+            label4.Size = new System.Drawing.Size(54, 23);
+            label4.TabIndex = 2;
+            label4.Text = "Email";
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            label3.Location = new System.Drawing.Point(31, 166);
+            label3.Name = "label3";
+            label3.Size = new System.Drawing.Size(88, 23);
+            label3.TabIndex = 1;
+            label3.Text = "Họ và Tên";
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Font = new System.Drawing.Font("Segoe UI", 10.2F, System.Drawing.FontStyle.Bold);
+            label1.Location = new System.Drawing.Point(31, 52);
+            label1.Name = "label1";
+            label1.Size = new System.Drawing.Size(170, 23);
+            label1.TabIndex = 0;
+            label1.Text = "Vai Trò Người Dùng";
+            // 
+            // AddUser
+            // 
+            AutoScaleDimensions = new System.Drawing.SizeF(8F, 20F);
+            AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            Controls.Add(groupBox1);
+            Controls.Add(pictureBox1);
+            Controls.Add(label2);
+            Name = "AddUser";
+            Size = new System.Drawing.Size(1673, 946);
+            ((System.ComponentModel.ISupportInitialize)pictureBox1).EndInit();
+            groupBox1.ResumeLayout(false);
+            groupBox1.PerformLayout();
+            ResumeLayout(false);
+            PerformLayout();
+
+            // Căn chỉnh lại vị trí và kích thước cho các label và textbox trong groupBox1
+            int labelX = 30;
+            int textboxX = 220;
+            int controlWidth = 250;
+            int controlHeight = 30;
+            int startY = 50;
+            int verticalSpacing = 45;
+
+            // label1: Vai Trò Người Dùng
+            label1.Location = new System.Drawing.Point(labelX, startY);
+            txtVaiTroNguoiDung.Location = new System.Drawing.Point(textboxX, startY);
+            txtVaiTroNguoiDung.Size = new System.Drawing.Size(controlWidth, controlHeight);
+
+            // label11: UserName
+            label11.Location = new System.Drawing.Point(labelX, startY + verticalSpacing);
+            txtUserName.Location = new System.Drawing.Point(textboxX, startY + verticalSpacing);
+            txtUserName.Size = new System.Drawing.Size(controlWidth, controlHeight);
+
+            // label3: Họ và Tên
+            label3.Location = new System.Drawing.Point(labelX, startY + verticalSpacing * 2);
+            txtHoTen.Location = new System.Drawing.Point(textboxX, startY + verticalSpacing * 2);
+            txtHoTen.Size = new System.Drawing.Size(controlWidth, controlHeight);
+
+            // label9: Ngày Sinh
+            label9.Location = new System.Drawing.Point(labelX, startY + verticalSpacing * 3);
+            dtpNgaySinh.Location = new System.Drawing.Point(textboxX, startY + verticalSpacing * 3);
+            dtpNgaySinh.Size = new System.Drawing.Size(controlWidth, controlHeight);
+
+            // label4: Email
+            label4.Location = new System.Drawing.Point(labelX, startY + verticalSpacing * 4);
+            txtEmail.Location = new System.Drawing.Point(textboxX, startY + verticalSpacing * 4);
+            txtEmail.Size = new System.Drawing.Size(controlWidth, controlHeight);
+
+            // label5: Số Điện Thoại
+            label5.Location = new System.Drawing.Point(labelX, startY + verticalSpacing * 5);
+            txtSoDienThoai.Location = new System.Drawing.Point(textboxX, startY + verticalSpacing * 5);
+            txtSoDienThoai.Size = new System.Drawing.Size(controlWidth, controlHeight);
+
+            // label10: Mật Khẩu
+            label10.Location = new System.Drawing.Point(labelX, startY + verticalSpacing * 6);
+            txtMatKhauHienTaiProfile.Location = new System.Drawing.Point(textboxX, startY + verticalSpacing * 6);
+            txtMatKhauHienTaiProfile.Size = new System.Drawing.Size(controlWidth, controlHeight);
+
+            // Nút
+            btnCapNhatProfile.Location = new System.Drawing.Point(textboxX, startY + verticalSpacing * 8);
+            btnHuyProfile.Location = new System.Drawing.Point(textboxX + 120, startY + verticalSpacing * 8);
+        }
+
+        #endregion
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.PictureBox pictureBox1;
+        private System.Windows.Forms.GroupBox groupBox1;
+        private System.Windows.Forms.TextBox txtUserName;
+        private System.Windows.Forms.Label label11;
+        private System.Windows.Forms.DateTimePicker dtpNgaySinh;
+        private System.Windows.Forms.TextBox txtMatKhauHienTaiProfile;
+        private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.TextBox txtSoDienThoai;
+        private System.Windows.Forms.TextBox txtEmail;
+        private System.Windows.Forms.TextBox txtHoTen;
+        private System.Windows.Forms.TextBox txtVaiTroNguoiDung;
+        private System.Windows.Forms.Button btnHuyProfile;
+        private System.Windows.Forms.Button btnCapNhatProfile;
+        private System.Windows.Forms.Label label5;
+        private System.Windows.Forms.Label label4;
+        private System.Windows.Forms.Label label3;
+        private System.Windows.Forms.Label label1;
+    }
+}

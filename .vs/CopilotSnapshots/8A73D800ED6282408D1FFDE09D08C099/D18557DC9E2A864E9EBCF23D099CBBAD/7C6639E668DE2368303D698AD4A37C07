@@ -1,0 +1,341 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel;
+using System.Data;
+using System.Data.SqlClient;
+using System.Drawing;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Windows.Forms;
+
+namespace DashBoarV2.USER
+{
+    public partial class AddUser : UserControl
+    {
+        public AddUser()
+        {
+            InitializeComponent();
+            dgvUser.SelectionChanged += dgvUser_SelectionChanged;
+            btnXoa.Enabled = false;
+            btnXoa.Click += btnXoa_Click;
+            btnThem.Click += btnThem_Click;
+            btnCapNhatProfile.Click += btnCapNhatProfile_Click;
+        }
+
+        private string connectionString = "Server=LAPTOP-LI3OEUOJ;Database=QuanLiNhaThuoc;Integrated Security=True;";
+
+        private void LoadUserData()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT * FROM NguoiDung";
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    dgvUser.DataSource = dt;
+                    dgvUser.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi kết nối dữ liệu: " + ex.Message);
+                }
+            }
+        }
+
+        private void LoadChucVu()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT DISTINCT ChucVu FROM NguoiDung WHERE ChucVu IS NOT NULL";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    SqlDataReader reader = cmd.ExecuteReader();
+                    cmbChucVu.Items.Clear();
+                    while (reader.Read())
+                    {
+                        cmbChucVu.Items.Add(reader["ChucVu"].ToString());
+                    }
+                    reader.Close();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi tải chức vụ: " + ex.Message);
+                }
+            }
+        }
+
+        private void SetupAutoCompleteForSearchUser()
+        {
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT DISTINCT SDT FROM NguoiDung WHERE SDT IS NOT NULL";
+                    SqlCommand cmd = new SqlCommand(query, conn);
+                    SqlDataReader reader = cmd.ExecuteReader();
+                    AutoCompleteStringCollection sdtCollection = new AutoCompleteStringCollection();
+                    while (reader.Read())
+                    {
+                        sdtCollection.Add(reader["SDT"].ToString());
+                    }
+                    reader.Close();
+                    txtSearchUser.AutoCompleteMode = AutoCompleteMode.SuggestAppend;
+                    txtSearchUser.AutoCompleteSource = AutoCompleteSource.CustomSource;
+                    txtSearchUser.AutoCompleteCustomSource = sdtCollection;
+                }
+                catch (Exception ex)
+                {
+                    // Không cần báo lỗi khi autocomplete
+                }
+            }
+        }
+
+        protected override void OnLoad(EventArgs e)
+        {
+            base.OnLoad(e);
+            LoadChucVu();
+            LoadUserData();
+            SetupAutoCompleteForSearchUser();
+            txtSearchUser.TextChanged += txtSearchUser_TextChanged;
+        }
+
+        private void txtSearchUser_TextChanged(object sender, EventArgs e)
+        {
+            string searchSDT = txtSearchUser.Text.Trim();
+            if (string.IsNullOrEmpty(searchSDT))
+            {
+                LoadUserData();
+                return;
+            }
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string query = "SELECT * FROM NguoiDung WHERE SDT LIKE @SDT";
+                    SqlDataAdapter adapter = new SqlDataAdapter(query, conn);
+                    adapter.SelectCommand.Parameters.AddWithValue("@SDT", "%" + searchSDT + "%");
+                    DataTable dt = new DataTable();
+                    adapter.Fill(dt);
+                    dgvUser.DataSource = dt;
+                }
+                catch (Exception ex)
+                {
+                    // Không cần báo lỗi khi tìm kiếm
+                }
+            }
+        }
+
+        private void txtSoDienThoai_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void groupBox1_Enter(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtUserName_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void dtpNgaySinh_ValueChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtMatKhauHienTaiProfile_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtEmail_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtHoTen_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void txtVaiTroNguoiDung_TextChanged(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void AddUser_Load(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label10_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void btnHuyProfile_Click(object sender, EventArgs e)
+        {
+            // TODO: Add logic if needed
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void dgvUser_SelectionChanged(object sender, EventArgs e)
+        {
+            btnXoa.Enabled = dgvUser.SelectedRows.Count == 1;
+            if (dgvUser.SelectedRows.Count == 1)
+            {
+                var row = dgvUser.SelectedRows[0];
+                txtMaNguoiDung.Text = row.Cells["MaNguoiDung"].Value?.ToString();
+                txtTenDangNhap.Text = row.Cells["TenDangNhap"].Value?.ToString();
+                txtMatKhauHienTaiProfile.Text = row.Cells["MatKhau"].Value?.ToString();
+                txtHoTen.Text = row.Cells["HoTen"].Value?.ToString();
+                cmbChucVu.Text = row.Cells["ChucVu"].Value?.ToString();
+                txtEmail.Text = row.Cells["Email"].Value?.ToString();
+                txtSoDienThoai.Text = row.Cells["SDT"].Value?.ToString();
+            }
+        }
+
+        private void btnCapNhatProfile_Click(object sender, EventArgs e)
+        {
+            if (dgvUser.SelectedRows.Count == 1)
+            {
+                var confirm = MessageBox.Show("Bạn đang muốn cập nhật lại dữ liệu?", "Xác nhận cập nhật", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+                if (confirm == DialogResult.Yes)
+                {
+                    string maNguoiDung = txtMaNguoiDung.Text.Trim();
+                    string tenDangNhap = txtTenDangNhap.Text.Trim();
+                    string matKhau = txtMatKhauHienTaiProfile.Text.Trim();
+                    string hoTen = txtHoTen.Text.Trim();
+                    string chucVu = cmbChucVu.Text.Trim();
+                    string email = txtEmail.Text.Trim();
+                    string sdt = txtSoDienThoai.Text.Trim();
+                    using (SqlConnection conn = new SqlConnection(connectionString))
+                    {
+                        try
+                        {
+                            conn.Open();
+                            string updateQuery = @"UPDATE NguoiDung SET TenDangNhap=@TenDangNhap, MatKhau=@MatKhau, HoTen=@HoTen, ChucVu=@ChucVu, Email=@Email, SDT=@SDT WHERE MaNguoiDung=@MaNguoiDung";
+                            SqlCommand cmd = new SqlCommand(updateQuery, conn);
+                            cmd.Parameters.AddWithValue("@MaNguoiDung", maNguoiDung);
+                            cmd.Parameters.AddWithValue("@TenDangNhap", tenDangNhap);
+                            cmd.Parameters.AddWithValue("@MatKhau", matKhau);
+                            cmd.Parameters.AddWithValue("@HoTen", hoTen);
+                            cmd.Parameters.AddWithValue("@ChucVu", chucVu);
+                            cmd.Parameters.AddWithValue("@Email", email);
+                            cmd.Parameters.AddWithValue("@SDT", sdt);
+                            cmd.ExecuteNonQuery();
+                            MessageBox.Show("Cập nhật người dùng thành công!");
+                            LoadUserData();
+                            // Chọn lại dòng vừa cập nhật
+                            foreach (DataGridViewRow row in dgvUser.Rows)
+                            {
+                                if (row.Cells["MaNguoiDung"].Value?.ToString() == maNguoiDung)
+                                {
+                                    row.Selected = true;
+                                    dgvUser.CurrentCell = row.Cells[0];
+                                    break;
+                                }
+                            }
+                        }
+                        catch (Exception ex)
+                        {
+                            MessageBox.Show("Lỗi cập nhật: " + ex.Message);
+                        }
+                    }
+                }
+            }
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            if (dgvUser.SelectedRows.Count == 1)
+            {
+                var result = MessageBox.Show("Bạn có chắc muốn xóa không?", "Xác nhận xóa", MessageBoxButtons.YesNo, MessageBoxIcon.Warning);
+                if (result == DialogResult.Yes)
+                {
+                    // Xóa dòng khỏi DataGridView (không xóa trong database)
+                    dgvUser.Rows.RemoveAt(dgvUser.SelectedRows[0].Index);
+                }
+            }
+        }
+
+        private void btnThem_Click(object sender, EventArgs e)
+        {
+            string maNguoiDung = txtMaNguoiDung.Text.Trim();
+            string tenDangNhap = txtTenDangNhap.Text.Trim();
+            string matKhau = txtMatKhauHienTaiProfile.Text.Trim();
+            string hoTen = txtHoTen.Text.Trim();
+            string chucVu = cmbChucVu.Text.Trim();
+            string email = txtEmail.Text.Trim();
+            string sdt = txtSoDienThoai.Text.Trim();
+
+            using (SqlConnection conn = new SqlConnection(connectionString))
+            {
+                try
+                {
+                    conn.Open();
+                    string insertQuery = @"INSERT INTO NguoiDung (MaNguoiDung, TenDangNhap, MatKhau, HoTen, ChucVu, Email, SDT) VALUES (@MaNguoiDung, @TenDangNhap, @MatKhau, @HoTen, @ChucVu, @Email, @SDT)";
+                    SqlCommand cmd = new SqlCommand(insertQuery, conn);
+                    cmd.Parameters.AddWithValue("@MaNguoiDung", maNguoiDung);
+                    cmd.Parameters.AddWithValue("@TenDangNhap", tenDangNhap);
+                    cmd.Parameters.AddWithValue("@MatKhau", matKhau);
+                    cmd.Parameters.AddWithValue("@HoTen", hoTen);
+                    cmd.Parameters.AddWithValue("@ChucVu", chucVu);
+                    cmd.Parameters.AddWithValue("@Email", email);
+                    cmd.Parameters.AddWithValue("@SDT", sdt);
+                    cmd.ExecuteNonQuery();
+                    MessageBox.Show("Thêm người dùng thành công!");
+                    LoadUserData();
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show("Lỗi thêm người dùng: " + ex.Message);
+                }
+            }
+        }
+    }
+}
